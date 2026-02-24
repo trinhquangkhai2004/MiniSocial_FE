@@ -13,7 +13,7 @@ export default function Login() {
         <div style={{ maxWidth: '400px', margin: '100px auto', fontFamily: 'sans-serif' }}>
             <form action={formAction} className={styles.form}>
                 <h1 className={styles.title}>Đăng nhập</h1>
-                <Input name="email" type="email" placeholder="Email" required className={styles.input} />
+                <Input name="username" type="text" placeholder="username" required className={styles.input} />
                 <Input name="password" type="password" placeholder="Mật khẩu" required className={styles.input} />
 
                 {state?.error && <p style={{ color: 'red' }}>{state.error}</p>}
@@ -23,6 +23,7 @@ export default function Login() {
                 >
                     {isPending ? 'Đang xử lý...' : 'Đăng nhập'}
                 </button>
+                <p className="text-black">Bạn không có tài khoản? <a href="/signup" className="text-blue-500">Đăng ký</a></p>
             </form>
         </div>
     );

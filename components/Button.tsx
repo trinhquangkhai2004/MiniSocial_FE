@@ -3,7 +3,7 @@ function Button({ children, onClick, className }: { children: React.ReactNode; o
     return (
         <button
             onClick={onClick}
-            className={`"px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors duration-300"+ ${className || ''}`}
+            className={`px-4 py-2 bg-blue-500 text-black rounded hover:bg-blue-600 transition-colors duration-300 ${className || ''}`}
         >
             {children}
         </button>

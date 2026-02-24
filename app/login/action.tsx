@@ -2,21 +2,37 @@
 
 import { redirect } from 'next/navigation'
 import { cookies } from 'next/headers'
+import axios from 'axios'
 
 export async function loginAction(prevState: any, formData: FormData) {
-    const email = formData.get('email')
+    const username = formData.get('username')
     const password = formData.get('password')
 
-    // Giả lập kiểm tra Database
-    if (email === "admin@gmail.com" && password === "123456") {
-        // Thiết lập Session/Cookie bảo mật
-        (await cookies()).set('session_id', 'user_token_abc_123', {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-        })
+    try {
+        const res = await axios.post(`${process.env.BE_URL}/login/`, { username, password })
+        if (res.status === 200) {
+            const token = res.data.token
+            // cookies().set('token', token)
+            // (await cookies()).set('session_id', token, {
+            //     httpOnly: true,
+            //     secure: process.env.NODE_ENV === 'production',
+            // })
 
-        redirect('/') // Chuyển hướng sau khi login thành công
-    } else {
-        return { error: "Sai email hoặc mật khẩu!" }
+        }
+        else {
+            return { error: 'Đăng nhập thất bại!' }
+        }
+    } catch (error: any) {
+        if (error.response) {
+            if (error.response.status === 400) {
+                return { error: 'Sai thông tin đăng nhập!' }
+            } else {
+                return { error: 'Đăng nhập thất bại!' }
+            }
+        } else {
+            return { error: 'Không kết nối được server!' }
+        }
+
     }
+    redirect('/')
 }

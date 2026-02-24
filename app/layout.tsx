@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   const pathname = usePathname();
   var hidden = '';
-  if (pathname === '/login') {
+  if (pathname === '/login' || pathname === '/signup') {
     hidden = 'hidden';
   }
   return (
@@ -39,10 +39,11 @@ export default function RootLayout({
         {/* <Header /> */}
         < div className="flex p-3 h-auto items-center justify-start bg-zinc-50 font-sans dark:bg-gray-100" >
           <Image src="/globe.svg" alt="Logo" width={20} height={20} className="m-2" />
-          <div className="text-sm font-bold text-black">Mini Social App</div>
+          <a href="/" className="text-sm font-bold text-black">Mini Social App</a>
 
-          <div className="absolute right-0">
-            <Button children="Login" onClick={() => { redirect('/login') }} className={`mr-2 mb-2 mt-2 p-5 ${hidden}`} ></Button>
+          <div className={`absolute right-0 ${hidden}`}>
+            <Button children="Login" onClick={() => { redirect('/login') }} className={`text-white mr-2 mb-2 mt-2 p-5 `} ></Button>
+            <Button children="Sign up" onClick={() => { redirect('/signup') }} className={`hover:bg-white bg-zinc-200 mr-2 mb-2 mt-2 p-5 `} ></Button>
           </div>
         </ div>
         {children}
