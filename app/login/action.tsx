@@ -1,38 +1,33 @@
 'use server' // Đánh dấu đây là code chỉ chạy trên Server
 
 import { redirect } from 'next/navigation'
-import { cookies } from 'next/headers'
 import axios from 'axios'
 
 export async function loginAction(prevState: any, formData: FormData) {
-    const username = formData.get('username')
+    const email = formData.get('email')
     const password = formData.get('password')
 
-    try {
-        const res = await axios.post(`${process.env.BE_URL}/login/`, { username, password })
-        if (res.status === 200) {
-            const token = res.data.token
-            // cookies().set('token', token)
-            // (await cookies()).set('session_id', token, {
-            //     httpOnly: true,
-            //     secure: process.env.NODE_ENV === 'production',
-            // })
+    if (typeof email !== 'string' || typeof password !== 'string') {
+        return { error: 'Dữ liệu không hợp lệ' }
+    }
 
-        }
-        else {
+    try {
+        // Gửi đi `email` và password
+        const res = await axios.post(`${process.env.BE_URL}/login/`, { email, password })
+        
+        if (res.status === 200 && res.data.token) {
+            const token = res.data.token
+        } else {
             return { error: 'Đăng nhập thất bại!' }
         }
     } catch (error: any) {
-        if (error.response) {
-            if (error.response.status === 400) {
-                return { error: 'Sai thông tin đăng nhập!' }
-            } else {
-                return { error: 'Đăng nhập thất bại!' }
-            }
-        } else {
-            return { error: 'Không kết nối được server!' }
+        if (error.response?.data?.error) {
+            return { error: error.response.data.error }
         }
-
+        if (error.response?.status === 401) {
+            return { error: 'Sai thông tin đăng nhập!' }
+        }
+        return { error: 'Không kết nối được đến máy chủ!' }
     }
     redirect('/')
 }
